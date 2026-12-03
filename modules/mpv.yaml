@@ -383,5 +383,11 @@ modules:
         buildsystem: autotools
         sources:
           - type: archive
+            archive-type: tar
             url: https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.394.tar.gz
             sha256: b7c3fd7214a3b7c49d2661db127a712dc11cffd1799f793947aa1cb20aaf3298
+            x-checker-data:
+              type: github
+              repo: vcrhonek/hwdata
+              tag-pattern: ^v(.+)$
+              source-archive: tarball
