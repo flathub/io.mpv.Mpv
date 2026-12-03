@@ -372,6 +372,12 @@ modules:
       - type: archive
         url: https://gitlab.freedesktop.org/emersion/libdisplay-info/-/archive/0.2.0/libdisplay-info-0.2.0.tar.gz
         sha256: f7331fcaf5527251b84c8fb84238d06cd2f458422ce950c80e86c72927aa8c2b
+        x-checker-data:
+          type: json
+          url: https://gitlab.freedesktop.org/api/v4/projects/emersion%2Flibdisplay-info/releases
+          version-query: .[0].tag_name
+          timestamp-query: .[0].released_at
+          url-query: .[0].assets.links[] | select(.name | test("^libdisplay-info-\\Q\($version)\\E\\.tar\\.xz$")) | .direct_asset_url
     modules:
       - name: hwdata
         buildsystem: autotools
