@@ -165,12 +165,12 @@ modules:
       - /share/man
     sources:
       - type: git
-        url: https://bitbucket.org/multicoreware/x265_git.git
+        url: https://github.com/Multicorewareinc/x265.git
         tag: '4.2'
         commit: e444744c03978c1fb4e037168967020cf2648427
         x-checker-data:
-          type: git
-          tag-pattern: ^([\d.]+)$
+          type: github
+          repo: Multicorewareinc/x265
 
   - name: libbs2b
     buildsystem: autotools
