@@ -67,8 +67,8 @@ modules:
     sources:
       - type: archive
         archive-type: tar
-        url: https://download.samba.org/pub/samba/stable/samba-4.25.1.tar.gz
-        sha256: 7f367545bca69aa96897628f82f0f04d4b66b3bcb36cb978b9bb952c4b4c428d
+        url: https://download.samba.org/pub/samba/stable/samba-4.25.2.tar.gz
+        sha256: d9b01dace5cadbc39f103eec4def471edce9af6c84f5ade95ecf47ddf0509f26
         x-checker-data:
           type: html
           url: https://download.samba.org/pub/samba/stable/?C=M;O=D
@@ -83,8 +83,8 @@ modules:
         sources:
           - type: archive
             archive-type: tar
-            url: https://github.com/LMDB/lmdb/archive/LMDB_0.9.22.tar.gz
-            sha256: f3927859882eb608868c8c31586bb7eb84562a40a6bf5cc3e13b6b564641ea28
+            url: https://api.github.com/repos/LMDB/lmdb/tarball/refs/tags/LMDB_1.0.2
+            sha256: 45d82751d2c0ad38c806e166f1588e191429273100464429966a0969378e8963
             x-checker-data:
               type: json
               url: https://api.github.com/repos/LMDB/lmdb/tags
@@ -124,8 +124,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/tesseract-ocr/tesseract.git
-        tag: 5.5.4
-        commit: 7e548e6eff172f38f97664afe7f7ce40db36c8d6
+        tag: 5.5.5
+        commit: 4292f6890aa86ef64eba32090358f40f69dd6d28
         x-checker-data:
           type: github
           repo: tesseract-ocr/tesseract
@@ -166,8 +166,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/Multicorewareinc/x265.git
-        tag: '4.2'
-        commit: e444744c03978c1fb4e037168967020cf2648427
+        tag: '4.3'
+        commit: e9b88125dc21393b3fd8d68e98083bdfb89778a8
         x-checker-data:
           type: github
           repo: Multicorewareinc/x265
