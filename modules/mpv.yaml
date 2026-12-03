@@ -60,11 +60,9 @@ sources:
     commit: b0841e8c4d156b8403dc1876c4cbd9011eb583f3
     x-checker-data:
       is-main-source: true
-      type: json
-      url: https://api.github.com/repos/mpv-player/mpv/releases/latest
-      tag-query: .tag_name
-      version-query: $tag | sub("^v"; "")
-      timestamp-query: .published_at
+      type: github
+      repo: mpv-player/mpv
+      tag-pattern: ^v(.+)$
 
   # replace upstream metainfo file with custom one
   - type: file
@@ -123,8 +121,8 @@ modules:
         tag: 0.17.5
         commit: 4a05d8127f525943ebf45fdc6497c9e665947f0d
         x-checker-data:
-          type: git
-          tag-pattern: ^(\d\.\d{1,3}\.\d{1,2})$
+          type: github
+          repo: libass/libass
 
   - name: libcdio
     config-opts:
@@ -138,11 +136,9 @@ modules:
         url: https://github.com/libcdio/libcdio-C/releases/download/2.4.0/libcdio-2.4.0.tar.bz2
         sha256: 8e6a305f81e45a78b41ce696d34497cc208d97075469d7304c11a6d44bf006ac
         x-checker-data:
-          type: json
-          url: https://api.github.com/repos/libcdio/libcdio-C/releases/latest
-          version-query: .tag_name
-          url-query: .assets[] | select(.name | test("^libcdio-\\Q\($version)\\E\\.tar\\.bz2$")) | .browser_download_url
-          timestamp-query: .published_at
+          type: github
+          repo: libcdio/libcdio-C
+          asset-name: libcdio-$version.tar.bz2
 
   - name: libcdio-paranoia
     config-opts:
@@ -156,11 +152,10 @@ modules:
         url: https://github.com/libcdio/libcdio-paranoia/releases/download/release-10.2%2B2.0.2/libcdio-paranoia-10.2%2B2.0.2.tar.bz2
         sha256: 186892539dedd661276014d71318c8c8f97ecb1250a86625256abd4defbf0d0c
         x-checker-data:
-          type: json
-          url: https://api.github.com/repos/libcdio/libcdio-paranoia/releases/latest
-          version-query: .tag_name | sub("^release-";"")
-          url-query: .assets[] | select(.name | test("^libcdio-paranoia-\\Q\($version)\\E\\.tar\\.bz2$")) | .browser_download_url
-          timestamp-query: .published_at
+          type: github
+          repo: libcdio/libcdio-paranoia
+          tag-pattern: ^release-(.+)$
+          asset-name: libcdio-paranoia-$version.tar.bz2
 
   - name: libdvdread
     buildsystem: meson
@@ -253,11 +248,10 @@ modules:
         url: https://api.github.com/repos/sekrit-twc/zimg/tarball/release-3.0.6
         sha256: 15140e491c4ce9db5f02a038d8a1eb53e9151b55eeed06a2899425a6ebfef367
         x-checker-data:
-          type: json
-          url: https://api.github.com/repos/sekrit-twc/zimg/releases/latest
-          url-query: .tarball_url
-          version-query: .tag_name | sub("^release-"; "")
-          timestamp-query: .published_at
+          type: github
+          repo: sekrit-twc/zimg
+          tag-pattern: ^release-(.+)$
+          source-archive: tarball
 
   - name: ImageMagick
     config-opts:
@@ -267,13 +261,13 @@ modules:
       - --with-pic
     sources:
       - type: archive
+        archive-type: tar
         url: https://github.com/ImageMagick/ImageMagick/archive/7.1.2-36.tar.gz
         sha256: 5ba807e38a6bcb7c3c96a166485e270c5017aaa6b166f0440dc4b2badf6e6167
         x-checker-data:
-          type: anitya
-          project-id: 1372
-          stable-only: true
-          url-template: https://github.com/ImageMagick/ImageMagick/archive/$version.tar.gz
+          type: github
+          repo: ImageMagick/ImageMagick
+          source-archive: tarball
     cleanup:
       - /bin
       - /etc
@@ -331,11 +325,10 @@ modules:
         url: https://api.github.com/repos/saitoha/libsixel/tarball/v1.8.7-r2
         sha256: 6242586083cc37d898825c25dabd8c7c0abb62fa29ae54edacf2b5eba4db1167
         x-checker-data:
-          type: json
-          url: https://api.github.com/repos/saitoha/libsixel/releases/latest
-          url-query: .tarball_url
-          version-query: .tag_name | sub("^v"; "")
-          timestamp-query: .published_at
+          type: github
+          repo: saitoha/libsixel
+          tag-pattern: ^v(.+)$
+          source-archive: tarball
 
   # TODO update to version >= R74
   - name: vapoursynth
@@ -344,17 +337,14 @@ modules:
 
     sources:
       - type: archive
-        # without the dest-filename, flatpak-builder throws an "Unknown archive format" error
-        dest-filename: vapoursynth.tar.gz
+        archive-type: tar
         url: https://api.github.com/repos/vapoursynth/vapoursynth/tarball/R73
         sha256: 9c02a68b29eb446b2d0b1be3d831420fdc2bd703aacccc468faef9f94e3bf85f
-        x-checker-data:
-          type: json
-          # pin version to R73
-          url: https://api.github.com/repos/vapoursynth/vapoursynth/releases/264862300
-          version-query: .name
-          timestamp-query: .published_at
-          url-query: .tarball_url
+        # x-checker-data:
+        #   type: github
+        #   repo: vapoursynth/vapoursynth
+        #   tag-pattern: ^R(.+)$
+        #   source-archive: tarball
 
   - name: libplacebo
     buildsystem: meson
@@ -382,10 +372,22 @@ modules:
       - type: archive
         url: https://gitlab.freedesktop.org/emersion/libdisplay-info/-/archive/0.2.0/libdisplay-info-0.2.0.tar.gz
         sha256: f7331fcaf5527251b84c8fb84238d06cd2f458422ce950c80e86c72927aa8c2b
+        x-checker-data:
+          type: json
+          url: https://gitlab.freedesktop.org/api/v4/projects/emersion%2Flibdisplay-info/releases
+          version-query: .[0].tag_name
+          timestamp-query: .[0].released_at
+          url-query: .[0].assets.links[] | select(.name | test("^libdisplay-info-\\Q\($version)\\E\\.tar\\.xz$")) | .direct_asset_url
     modules:
       - name: hwdata
         buildsystem: autotools
         sources:
           - type: archive
+            archive-type: tar
             url: https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.394.tar.gz
             sha256: b7c3fd7214a3b7c49d2661db127a712dc11cffd1799f793947aa1cb20aaf3298
+            x-checker-data:
+              type: github
+              repo: vcrhonek/hwdata
+              tag-pattern: ^v(.+)$
+              source-archive: tarball

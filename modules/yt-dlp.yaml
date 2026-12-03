@@ -12,10 +12,9 @@ sources:
     sha256: 8f757547e94c723415fd82bb5da857d8e1b24be2e34218890dfaac134907723e
     x-checker-data:
       is-important: true
-      type: json
-      url: https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest
-      version-query: .tag_name
-      url-query: .assets[] | select(.name=="yt-dlp.tar.gz") | .browser_download_url
+      type: github
+      repo: yt-dlp/yt-dlp
+      asset-name: yt-dlp.tar.gz
 modules:
   - name: yt-dlp-ejs
     buildsystem: simple
@@ -44,11 +43,10 @@ modules:
             sha256: e890975bc2549807bbcc0b584ffafda72cc7c93349dd99c80483dd784f6c4609
             dest-filename: deno.zip
             x-checker-data:
-              type: json
-              url: https://api.github.com/repos/denoland/deno/releases/latest
-              version-query: .name | sub("^v"; "")
-              timestamp-query: .published_at
-              url-query: .assets[] | select(.name == "deno-x86_64-unknown-linux-gnu.zip") | .browser_download_url
+              type: github
+              repo: denoland/deno
+              tag-pattern: ^v(.+)$
+              asset-name: deno-x86_64-unknown-linux-gnu.zip
 
           # -------- aarch64 build --------
           - type: file
@@ -58,11 +56,10 @@ modules:
             sha256: d49596c20b9788cf8f5d8ddf644103d4bde56ed239753f0bdb92ba9361d51905
             dest-filename: deno.zip
             x-checker-data:
-              type: json
-              url: https://api.github.com/repos/denoland/deno/releases/latest
-              version-query: .name | sub("^v"; "")
-              timestamp-query: .published_at
-              url-query: .assets[] | select(.name == "deno-aarch64-unknown-linux-gnu.zip") | .browser_download_url
+              type: github
+              repo: denoland/deno
+              tag-pattern: ^v(.+)$
+              asset-name: deno-aarch64-unknown-linux-gnu.zip
 
           # -------- unpack the zip --------
           - type: shell

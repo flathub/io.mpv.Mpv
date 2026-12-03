@@ -76,14 +76,21 @@ modules:
           url-template: https://download.samba.org/pub/samba/stable/samba-$version.tar.gz
     modules:
       - name: lmdb
-        sources:
-          - sha256: f3927859882eb608868c8c31586bb7eb84562a40a6bf5cc3e13b6b564641ea28
-            type: archive
-            url: https://github.com/LMDB/lmdb/archive/LMDB_0.9.22.tar.gz
         make-install-args:
           - prefix=/app
         no-autogen: true
         subdir: libraries/liblmdb
+        sources:
+          - type: archive
+            archive-type: tar
+            url: https://github.com/LMDB/lmdb/archive/LMDB_0.9.22.tar.gz
+            sha256: f3927859882eb608868c8c31586bb7eb84562a40a6bf5cc3e13b6b564641ea28
+            x-checker-data:
+              type: json
+              url: https://api.github.com/repos/LMDB/lmdb/tags
+              tag-query: map(select(.name | test("^LMDB_"))).[0].name
+              version-query: $tag | sub("^LMDB_"; "")
+              url-query: map(select(.name | test("^LMDB_"))).[0].tarball_url
 
       - name: parse-yapp
         buildsystem: simple
@@ -109,11 +116,9 @@ modules:
             url: https://github.com/DanBloomberg/leptonica/releases/download/1.87.0/leptonica-1.87.0.tar.gz
             sha256: c73363397f96eb1295602bf44d708a994ad42046c791bf03ea0505d829bdb6a7
             x-checker-data:
-              type: json
-              url: https://api.github.com/repos/danbloomberg/leptonica/releases/latest
-              version-query: .tag_name
-              url-query: .assets[] | select(.name | test("^leptonica-\\Q\($version)\\E\\.tar\\.gz$")) | .browser_download_url
-              timestamp-query: .published_at
+              type: github
+              repo: DanBloomberg/leptonica
+              asset-name: leptonica-$version.tar.gz
         cleanup:
           - /bin
     sources:
@@ -122,11 +127,8 @@ modules:
         tag: 5.5.4
         commit: 7e548e6eff172f38f97664afe7f7ce40db36c8d6
         x-checker-data:
-          type: json
-          url: https://api.github.com/repos/tesseract-ocr/tesseract/releases/latest
-          timestamp-query: .published_at
-          tag-query: .tag_name
-          version-query: .tag_name
+          type: github
+          repo: tesseract-ocr/tesseract
     cleanup:
       - /bin
 
