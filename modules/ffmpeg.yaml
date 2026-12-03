@@ -76,14 +76,21 @@ modules:
           url-template: https://download.samba.org/pub/samba/stable/samba-$version.tar.gz
     modules:
       - name: lmdb
-        sources:
-          - sha256: f3927859882eb608868c8c31586bb7eb84562a40a6bf5cc3e13b6b564641ea28
-            type: archive
-            url: https://github.com/LMDB/lmdb/archive/LMDB_0.9.22.tar.gz
         make-install-args:
           - prefix=/app
         no-autogen: true
         subdir: libraries/liblmdb
+        sources:
+          - type: archive
+            archive-type: tar
+            url: https://github.com/LMDB/lmdb/archive/LMDB_0.9.22.tar.gz
+            sha256: f3927859882eb608868c8c31586bb7eb84562a40a6bf5cc3e13b6b564641ea28
+            x-checker-data:
+              type: json
+              url: https://api.github.com/repos/LMDB/lmdb/tags
+              tag-query: map(select(.name | test("^LMDB_"))).[0].name
+              version-query: $tag | sub("^LMDB_"; "")
+              url-query: map(select(.name | test("^LMDB_"))).[0].tarball_url
 
       - name: parse-yapp
         buildsystem: simple
