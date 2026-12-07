@@ -274,27 +274,6 @@ modules:
           tag-pattern: ^release-(.+)$
           source-archive: tarball
 
-  - name: ImageMagick
-    config-opts:
-      - --disable-static
-      - --disable-docs
-      - --with-hdri
-      - --with-pic
-    sources:
-      - type: archive
-        archive-type: tar
-        url: https://api.github.com/repos/ImageMagick/ImageMagick/tarball/7.1.2-36
-        sha256: ebbffeefd0fd1e5b4329e407ed84c23a6fa6ddddde38a3a21f1ddd6e61499988
-        x-checker-data:
-          type: github
-          repo: ImageMagick/ImageMagick
-          source-archive: tarball
-    cleanup:
-      - /bin
-      - /etc
-      - /lib/ImageMagick*
-      - /share/ImageMagick*
-
   - name: rubberband
     buildsystem: meson
     cleanup:
