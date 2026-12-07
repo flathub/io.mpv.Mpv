@@ -2,55 +2,76 @@ name: mpv
 buildsystem: meson
 
 config-opts:
-  - -Dalsa=enabled
-  - -Dbuild-date=false
-  - -Dcdda=enabled
+  # meson built-in options
+  - -Dwerror=false
+
+  #
+  # mpv build options
+  #
+  # they are listed in the same order as in the meson.options file
+  # to make the comparison easier:
+  #
+  # https://github.com/mpv-player/mpv/blob/master/meson.options
+  #
+
+  # booleans
   - -Dcplayer=true
+  - -Dlibmpv=true
+  - -Dbuild-date=false
+
+  # misc features
+  - -Dcdda=enabled
   - -Dcplugins=enabled
-  - -Dcuda-hwaccel=enabled
-  - -Dcuda-interop=enabled
-  - -Ddmabuf-wayland=enabled
-  - -Ddrm=enabled
   - -Ddvbin=enabled
   - -Ddvdnav=enabled
-  - -Degl-drm=enabled
-  - -Degl-wayland=enabled
-  - -Degl-x11=enabled
-  - -Degl=enabled
-  - -Dgbm=enabled
-  - -Dgl-x11=enabled
-  - -Dgl=enabled
   - -Diconv=enabled
-  - -Djack=enabled
   - -Djavascript=enabled
   - -Djpeg=enabled
   - -Dlcms2=enabled
   - -Dlibarchive=enabled
   - -Dlibavdevice=enabled
   - -Dlibbluray=enabled
-  - -Dlibmpv=true
   - -Dlua=enabled
-  - -Dopenal=enabled
-  - -Dpipewire=enabled
-  - -Dplain-gl=enabled
-  - -Dpulse=enabled
   - -Drubberband=enabled
   - -Duchardet=enabled
+  - -Dvapoursynth=enabled
+  - -Dvector=enabled
+  - -Dzimg=enabled
+  - -Dzlib=enabled
+
+  # audio output features
+  - -Dalsa=enabled
+  - -Djack=enabled
+  - -Dopenal=enabled
+  - -Dpipewire=enabled
+  - -Dpulse=enabled
+
+  # video output features
+  - -Ddmabuf-wayland=enabled
+  - -Ddrm=enabled
+  - -Degl=enabled
+  - -Degl-drm=enabled
+  - -Degl-wayland=enabled
+  - -Degl-x11=enabled
+  - -Dgbm=enabled
+  - -Dgl=enabled
+  - -Dgl-x11=enabled
+  - -Dplain-gl=enabled
+  - -Dvdpau=enabled
+  - -Dvdpau-gl-x11=enabled
+  - -Dvaapi=enabled
   - -Dvaapi-drm=enabled
   - -Dvaapi-wayland=enabled
   - -Dvaapi-x11=enabled
-  - -Dvaapi=enabled
-  - -Dvapoursynth=enabled
-  - -Dvdpau-gl-x11=enabled
-  - -Dvdpau=enabled
-  - -Dvector=enabled
   - -Dvulkan=enabled
   - -Dwayland=enabled
-  - -Dwerror=false
   - -Dx11=enabled
   - -Dxv=enabled
-  - -Dzimg=enabled
-  - -Dzlib=enabled
+
+  # hwaccel features
+  - -Dcuda-hwaccel=enabled
+  - -Dcuda-interop=enabled
+
 post-install:
   - sed  '/^X-KDE-Protocols/s/,smb//; /^X-KDE-Protocols/s/smb,//; /^X-KDE-Protocols/s/smb//; /^X-KDE-Protocols=$/d' -i /app/share/applications/mpv.desktop
 sources:
