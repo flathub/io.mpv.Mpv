@@ -59,8 +59,8 @@ modules:
       - pip3 install --prefix=/app rebulk-*.whl
     sources:
       - type: file
-        url: https://files.pythonhosted.org/packages/c3/33/f7d6335e260b936f90b72b87b6d2d653540695e7e8c9863f9f5a963ad33f/rebulk-6.0.3-py3-none-any.whl
-        sha256: 72f777209e9a3bba473cc77eed516a960f4416c137def89e1937f2bc9e4d2849
+        url: https://files.pythonhosted.org/packages/0d/4b/69571b283f47d71d3383a92e4eb9b3726d9064b3f3c7c9e186c4174631d4/rebulk-6.0.4-py3-none-any.whl
+        sha256: a95b79e131169e6f08aea958bb7be5b8124d577d2a959f87ccd4bfe7ce49eeb8
         x-checker-data:
           type: pypi
           name: rebulk
@@ -85,8 +85,8 @@ modules:
       - pip3 install --prefix=/app idna-*.whl
     sources:
       - type: file
-        url: https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl
-        sha256: ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c
+        url: https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl
+        sha256: 387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7
         x-checker-data:
           type: pypi
           name: idna

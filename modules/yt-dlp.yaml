@@ -8,8 +8,8 @@ post-install:
   - install yt-dlp /app/bin
 sources:
   - type: archive
-    url: https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp.tar.gz
-    sha256: 8f757547e94c723415fd82bb5da857d8e1b24be2e34218890dfaac134907723e
+    url: https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.06/yt-dlp.tar.gz
+    sha256: cab73de8438ec1e56bd7bc50d7924e56cce46a75927cd58c5ea9ca8ad0676e4f
     x-checker-data:
       is-important: true
       type: github
@@ -22,8 +22,8 @@ modules:
       - pip3 install --prefix=/app yt_dlp_ejs*.whl
     sources:
       - type: file
-        url: https://files.pythonhosted.org/packages/e3/bd/520769863744b669440a924271a6159ddd82ad5ae26b4ac4d4b69e9f8d44/yt_dlp_ejs-0.8.0-py3-none-any.whl
-        sha256: 79300e5fca7f937a1eeede11f0456862c1b41107ce1d726871e0207424f4bdb4
+        url: https://files.pythonhosted.org/packages/96/5b/283da7401a1450e3da44781dc95c6877ffb66769094e4cccf2a3f5443a66/yt_dlp_ejs-0.9.0-py3-none-any.whl
+        sha256: 26645e3c6ef8cf9fe1ecd99fbbc56c4e2571ee00d0e405bf042b8ceeed55659b
         x-checker-data:
           is-important: true
           type: pypi

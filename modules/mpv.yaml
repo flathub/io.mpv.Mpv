@@ -384,8 +384,8 @@ modules:
         sources:
           - type: archive
             archive-type: tar
-            url: https://api.github.com/repos/vcrhonek/hwdata/tarball/v0.413
-            sha256: 772e07c9a2f889e7c6e244a788444c93f02256839bf3d1966e81383fffcebbaa
+            url: https://api.github.com/repos/vcrhonek/hwdata/tarball/v0.414
+            sha256: 9e0f07fdc6c10582664eed4f924ad534b3ac7bdf172a70307b8a50b006e0bc74
             x-checker-data:
               type: github
               repo: vcrhonek/hwdata
