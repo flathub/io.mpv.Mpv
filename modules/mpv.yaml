@@ -312,7 +312,11 @@ modules:
           version-query: $tag
           timestamp-query: .[0].commit.created
 
-  - ffmpeg.yaml
+  # disable the custom ffmpeg build so that ffmpeg from the codecs-extra
+  # extension or the freedesktop runtime is used instead
+  #
+  # TODO: remove the ffmpeg manifest
+  # - ffmpeg.yaml
 
   - name: libsixel
     buildsystem: autotools
