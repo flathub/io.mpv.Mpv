@@ -8,8 +8,8 @@ post-install:
   - install yt-dlp /app/bin
 sources:
   - type: archive
-    url: https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.06/yt-dlp.tar.gz
-    sha256: cab73de8438ec1e56bd7bc50d7924e56cce46a75927cd58c5ea9ca8ad0676e4f
+    url: https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.tar.gz
+    sha256: 8376e3b29d340851a8e17fe1d061dc78c9e9ff137f0e3bc21581105039acec25
     x-checker-data:
       is-important: true
       type: github
