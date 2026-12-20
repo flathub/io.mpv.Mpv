@@ -7,6 +7,14 @@ rename-desktop-file: mpv.desktop
 rename-appdata-file: mpv.metainfo.xml
 rename-icon: mpv
 
+add-extensions:
+  io.mpv.Mpv.plugin:
+    version: stable
+    directory: plugins
+    subdirectories: true
+    autodelete: true
+    no-autodownload: true
+
 finish-args:
   - --share=ipc
   - --socket=x11
@@ -38,12 +46,15 @@ modules:
   - name: mpv-custom
     buildsystem: simple
     build-commands:
+      - mkdir -p /app/plugins
+      - install -Dm644 flatpak-plugin-loader.lua /app/etc/mpv/scripts/flatpak-plugin-loader.lua
       - install -Dm755 mpv-wrapper.sh /app/bin/mpv-wrapper
       - install -Dm644 mpv.conf /app/etc/mpv/mpv.conf
     sources:
       - type: file
         path: mpv-wrapper.sh
-
+      - type: file
+        path: flatpak-plugin-loader.lua
       # default config
       - type: inline
         dest-filename: mpv.conf
