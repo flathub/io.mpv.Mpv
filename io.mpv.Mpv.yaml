@@ -9,7 +9,7 @@ rename-icon: mpv
 
 add-extensions:
   io.mpv.Mpv.plugin:
-    version: stable
+    version: '26.08'
     directory: plugins
     subdirectories: true
     autodelete: true
