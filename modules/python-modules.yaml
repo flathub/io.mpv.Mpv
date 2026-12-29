@@ -59,8 +59,8 @@ modules:
       - pip3 install --prefix=/app rebulk-*.whl
     sources:
       - type: file
-        url: https://files.pythonhosted.org/packages/0d/4b/69571b283f47d71d3383a92e4eb9b3726d9064b3f3c7c9e186c4174631d4/rebulk-6.0.4-py3-none-any.whl
-        sha256: a95b79e131169e6f08aea958bb7be5b8124d577d2a959f87ccd4bfe7ce49eeb8
+        url: https://files.pythonhosted.org/packages/1a/fd/284bd8179742ba18e912113911ca5d9a7e27b56b71f9af41ab21af022fea/rebulk-6.1.2-py3-none-any.whl
+        sha256: 25830a3f9ac5d65853bae183a4371a17f6b1bbf21789a61f61c06a634e5c61e2
         x-checker-data:
           type: pypi
           name: rebulk
@@ -279,8 +279,8 @@ modules:
       - pip3 install --prefix=/app chardet-*.whl
     sources:
       - type: file
-        url: https://files.pythonhosted.org/packages/cc/75/88a3eb36264375ff951bd2f9397c409727ab6aa6a18e1bd933851571d421/chardet-7.7.0-py3-none-any.whl
-        sha256: 11cf9b719ea3675a2a7d8a3071bbe4d7ea24b26bfe39a51588d515ddd05cacad
+        url: https://files.pythonhosted.org/packages/59/19/700d651d8c439d5558b909276bb4c957b5b0da5096b142a0ade252b7dab9/chardet-7.8.0-py3-none-any.whl
+        sha256: e3cb7e2dd1522269dc1ac66be97f7c15275d302d08038e43d1cf605fbc63bd11
         x-checker-data:
           type: pypi
           name: chardet
