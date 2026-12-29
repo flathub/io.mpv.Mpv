@@ -11,7 +11,6 @@ sources:
     url: https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.tar.gz
     sha256: 8376e3b29d340851a8e17fe1d061dc78c9e9ff137f0e3bc21581105039acec25
     x-checker-data:
-      is-important: true
       type: github
       repo: yt-dlp/yt-dlp
       asset-name: yt-dlp.tar.gz
@@ -25,7 +24,6 @@ modules:
         url: https://files.pythonhosted.org/packages/96/5b/283da7401a1450e3da44781dc95c6877ffb66769094e4cccf2a3f5443a66/yt_dlp_ejs-0.9.0-py3-none-any.whl
         sha256: 26645e3c6ef8cf9fe1ecd99fbbc56c4e2571ee00d0e405bf042b8ceeed55659b
         x-checker-data:
-          is-important: true
           type: pypi
           name: yt-dlp-ejs
           packagetype: bdist_wheel
