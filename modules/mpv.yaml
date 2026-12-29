@@ -72,8 +72,6 @@ config-opts:
   - -Dcuda-hwaccel=enabled
   - -Dcuda-interop=enabled
 
-post-install:
-  - sed  '/^X-KDE-Protocols/s/,smb//; /^X-KDE-Protocols/s/smb,//; /^X-KDE-Protocols/s/smb//; /^X-KDE-Protocols=$/d' -i /app/share/applications/mpv.desktop
 sources:
   - type: git
     url: https://github.com/mpv-player/mpv.git
